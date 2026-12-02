@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NEXORA: ferramentas online gratuitas, simples e rápidas para o dia a dia.">
+<meta name="theme-color" content="#10182b">
+<title>NEXORA — Ferramentas online</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#131e33;--panel2:#192741;--line:#293956;--muted:#aab8ce;--text:#f5f7ff;--blue:#7697ff;--cyan:#62d9df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1b2d50 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{border-bottom:1px solid var(--line);background:#0d1629dd;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.nav{max-width:1100px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:850;letter-spacing:.11em;font-size:1.25rem}.logo b{color:var(--blue)}.tag{font-size:.82rem;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:55px 22px 70px}.hero{max-width:700px;margin-bottom:35px}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.06;letter-spacing:-.045em;margin:12px 0 15px}.hero p{font-size:1.08rem;color:var(--muted);max-width:590px}
+.search{width:100%;max-width:470px;margin:18px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#101b30;color:var(--text);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:17px}
+.card{background:linear-gradient(150deg,#17243c,#111b2e);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 12px 30px #0002}
+.card h2{font-size:1.08rem;margin:0 0 5px}.card p{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.symbol{font-size:1.35rem;margin-bottom:10px;display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px;background:#25395f}
+input,textarea,select{width:100%;padding:11px 12px;margin:5px 0;border:1px solid #344663;border-radius:10px;background:#0c1527;color:var(--text);font:inherit}
+textarea{resize:vertical}button{border:0;border-radius:10px;background:linear-gradient(100deg,#6388f3,#5872d5);color:white;padding:11px 15px;font-weight:700;font:inherit;cursor:pointer;margin-top:8px}button:hover{filter:brightness(1.1)}
+.result{min-height:25px;color:#9ce8e5;font-weight:700;margin-top:10px;overflow-wrap:anywhere}.hint{font-size:.78rem;color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.83rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">✦ NEXO<b>RA</b></div><div class="tag">Ferramentas úteis, sem complicação.</div></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Seu espaço de ferramentas online</div>
+<h1>Resolva mais.<br><span style="color:var(--blue)">Em menos tempo.</span></h1>
+<p>Ferramentas gratuitas para cálculos, estudos e tarefas do dia a dia. Abra, use e pronto — sem instalar nada.</p>
+<input class="search" id="busca" placeholder="Buscar uma ferramenta..." aria-label="Buscar ferramenta">
+</section>
+<section class="grid" id="ferramentas">
+<article class="card" data-search="calculadora soma subtração multiplicação divisão">
+<div class="symbol">＋</div><h2>Calculadora</h2><p>Faça operações matemáticas básicas.</p>
+<input id="calcA" type="number" placeholder="Primeiro número">
+<select id="operacao" aria-label="Operação"><option value="+">Somar (+)</option><option value="-">Subtrair (−)</option><option value="*">Multiplicar (×)</option><option value="/">Dividir (÷)</option></select>
+<input id="calcB" type="number" placeholder="Segundo número">
+<button onclick="calcular()">Calcular</button><div class="result" id="calcResultado" aria-live="polite"></div>
+</article>
+<article class="card" data-search="média notas escola estudante">
+<div class="symbol">▤</div><h2>Média escolar</h2><p>Calcule a média de até quatro notas.</p>
+<input id="nota1" type="number" min="0" max="10" step=".1" placeholder="Nota 1 (0 a 10)">
+<input id="nota2" type="number" min="0" max="10" step=".1" placeholder="Nota 2 (0 a 10)">
+<input id="nota3" type="number" min="0" max="10" step=".1" placeholder="Nota 3 (0 a 10)">
+<button onclick="media()">Calcular média</button><div class="result" id="mediaResultado" aria-live="polite"></div>
+</article>
+<article class="card" data-search="porcentagem desconto aumento percentual">
+<div class="symbol">％</div><h2>Porcentagem</h2><p>Descubra quanto representa uma porcentagem.</p>
+<input id="valor" type="number" placeholder="Valor">
+<input id="percentual" type="number" placeholder="Porcentagem (%)">
+<button onclick="porcentagem()">Calcular</button><div class="result" id="porcResultado" aria-live="polite"></div>
+</article>
+<article class="card" data-search="contador palavras letras caracteres texto">
+<div class="symbol">¶</div><h2>Contador de texto</h2><p>Conte palavras, caracteres e letras.</p>
+<textarea id="texto" rows="4" placeholder="Digite ou cole seu texto..."></textarea>
+<button onclick="contar()">Contar texto</button><div class="result" id="textoResultado" aria-live="polite"></div>
+</article>
+<article class="card" data-search="cronômetro timer tempo estudos foco">
+<div class="symbol">◷</div><h2>Temporizador de foco</h2><p>Use um período de estudo ou concentração.</p>
+<input id="minutos" type="number" min="1" max="180" value="25" placeholder="Minutos">
+<button onclick="iniciarTimer()">Iniciar</button><button onclick="pararTimer()" style="background:#344663">Parar / zerar</button>
+<div class="result" id="timerResultado" aria-live="polite">25:00</div>
+</article>
+<article class="card" data-search="conversor unidade centímetros metros quilômetros">
+<div class="symbol">↔</div><h2>Conversor de medidas</h2><p>Converta metros, centímetros e quilômetros.</p>
+<input id="medida" type="number" placeholder="Digite a medida">
+<select id="tipoMedida"><option value="m-cm">Metros → centímetros</option><option value="cm-m">Centímetros → metros</option><option value="km-m">Quilômetros → metros</option><option value="m-km">Metros → quilômetros</option></select>
+<button onclick="converter()">Converter</button><div class="result" id="convResultado" aria-live="polite"></div>
+</article>
+</section>
+</main>
+<footer>© <span id="ano"></span> NEXORA · Ferramentas online gratuitas</footer>
+<script>
+const el=id=>document.getElementById(id);
+function calcular(){let a=el('calcA').value,b=el('calcB').value,op=el('operacao').value;if(a===''||b===''){el('calcResultado').textContent='Preencha os dois números.';return}a=Number(a);b=Number(b);if(op==='/'&&b===0){el('calcResultado').textContent='Não é possível dividir por zero.';return}let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;el('calcResultado').textContent='Resultado: '+r}
+function media(){let ids=['nota1','nota2','nota3'],v=ids.map(id=>el(id).value);if(v.some(x=>x==='')){el('mediaResultado').textContent='Preencha as três notas.';return}let n=v.map(Number);if(n.some(x=>x<0||x>10)){el('mediaResultado').textContent='Use notas entre 0 e 10.';return}el('mediaResultado').textContent='Sua média: '+(n.reduce((a,b)=>a+b,0)/3).toFixed(2).replace('.',',')}
+function porcentagem(){let v=el('valor').value,p=el('percentual').value;if(v===''||p===''){el('porcResultado').textContent='Preencha os dois campos.';return}el('porcResultado').textContent=p+'% de '+v+' = '+(Number(v)*Number(p)/100).toFixed(2).replace('.',',')}
+function contar(){let t=el('texto').value.trim(),pal=t?t.split(/\s+/u).length:0,car=el('texto').value.length,letras=[...el('texto').value].filter(c=>/\p{L}/u.test(c)).length;el('textoResultado').textContent=pal+' palavras · '+car+' caracteres · '+letras+' letras'}
+let timer=null,restante=1500;
+function mostrarTimer(){el('timerResultado').textContent=String(Math.floor(restante/60)).padStart(2,'0')+':'+String(restante%60).padStart(2,'0')}
+function pararTimer(){if(timer)clearInterval(timer);timer=null;restante=Number(el('minutos').value||25)*60;mostrarTimer()}
+function iniciarTimer(){if(timer)clearInterval(timer);let m=Number(el('minutos').value);if(!Number.isInteger(m)||m<1||m>180){el('timerResultado').textContent='Escolha de 1 a 180 minutos.';return}restante=m*60;mostrarTimer();timer=setInterval(()=>{restante--;mostrarTimer();if(restante<=0){clearInterval(timer);timer=null;el('timerResultado').textContent='Tempo encerrado! Boa sessão.'}},1000)}
+function converter(){let v=el('medida').value;if(v===''){el('convResultado').textContent='Digite uma medida.';return}v=Number(v);let tipo=el('tipoMedida').value,f={ 'm-cm':[v*100,'cm'],'cm-m':[v/100,'m'],'km-m':[v*1000,'m'],'m-km':[v/1000,'km']}[tipo];el('convResultado').textContent='Resultado: '+f[0]+' '+f[1]}
+el('busca').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.hidden=!((c.dataset.search+' '+c.innerText).toLowerCase().includes(q)))});
+el('ano').textContent=new Date().getFullYear();mostrarTimer();
+</script>
+</body>
+</html>
